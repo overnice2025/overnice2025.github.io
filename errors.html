@@ -70,41 +70,41 @@ logs are credentials. Redact them before pasting into an issue.</p>
 <pre><code>mihomo -t -f config.yaml        # rule out the config first — cheapest test
 sing-box check -c config.json</code></pre>
 <table>
-<tr><th>Error string</th><th>Client</th><th>Fails at</th></tr>
-<tr><td><code>set system dns failed: exit code 1</code></td><td>Clash Verge Rev</td><td>DNS rewrite</td></tr>
-<tr><td><code>the remote profile data is invalid yaml</code></td><td>Clash Verge Rev</td><td>Profile fetch/parse</td></tr>
-<tr><td><code>An attempt was made to access a socket in a way forbidden by its access permissions</code></td><td>Clash Verge Rev</td><td>Profile activation</td></tr>
-<tr><td><code>program not found</code> / repeated &quot;Install Service&quot;</td><td>Clash Verge Rev</td><td>Service install</td></tr>
-<tr><td><code>service and cores</code> not satisfied</td><td>Clash Verge Rev</td><td>Runtime mode</td></tr>
-<tr><td><code>IPC timeout on first core start</code></td><td>Clash Verge Rev</td><td>Core IPC handshake</td></tr>
-<tr><td><code>System proxy on, no internet</code></td><td>Clash Verge Rev</td><td>Traffic takeover</td></tr>
-<tr><td><code>TUN on, no internet</code></td><td>Clash Verge Rev</td><td>TUN / routing</td></tr>
-<tr><td><code>failed to open geosite.dat</code></td><td>v2rayN</td><td>Rule file load</td></tr>
-<tr><td><code>ArgumentOutOfRange_Count</code></td><td>v2rayN</td><td>Subscription parse</td></tr>
-<tr><td><code>Failed to import subscription content</code></td><td>v2rayN</td><td>Import / gzip</td></tr>
-<tr><td><code>运行Core失败</code> / <code>bind: address already in use</code></td><td>v2rayN</td><td>Core start</td></tr>
-<tr><td><code>allowInsecure has been removed</code></td><td>v2rayNG</td><td>TLS config migration</td></tr>
-<tr><td><code>unknown field &quot;tunnel-per-resolver&quot;</code></td><td>Hiddify</td><td>Config schema</td></tr>
-<tr><td><code>netip.ParsePrefix(&quot;/24&quot;): ParseAddr(&quot;&quot;): unable to parse IP</code></td><td>Hiddify</td><td>WARP outbound build</td></tr>
-<tr><td><code>exit status 127</code></td><td>Hiddify</td><td>Linux TUN helper</td></tr>
-<tr><td><code>HiddifyCli.exe requires elevation</code></td><td>Hiddify</td><td>Windows privilege</td></tr>
-<tr><td><code>auto_redirect</code> → <code>operation not supported</code></td><td>sing-box</td><td>Linux TUN / nftables</td></tr>
-<tr><td><code>Remote rule-set download failed</code></td><td>sing-box</td><td>Rule-set fetch</td></tr>
-<tr><td><code>configuration file config.yaml is empty</code></td><td>FlClash</td><td>Profile switch</td></tr>
+<tr><th>Error string</th><th>Client</th><th>Fails at</th><th>Detail</th></tr>
+<tr><td><code>set system dns failed: exit code 1</code></td><td>Clash Verge Rev</td><td>DNS rewrite</td><td><a href="https://jiedianshouce.com/en/articles/clash-verge-rev-set-system-dns-failed-exit-code-1/">step-by-step fix</a></td></tr>
+<tr><td><code>the remote profile data is invalid yaml</code></td><td>Clash Verge Rev</td><td>Profile fetch/parse</td><td><a href="https://jiedianshouce.com/en/articles/clash-verge-rev-remote-profile-invalid-yaml/">why it is rarely YAML</a></td></tr>
+<tr><td><code>An attempt was made to access a socket in a way forbidden by its access permissions</code></td><td>Clash Verge Rev</td><td>Profile activation</td><td><a href="https://jiedianshouce.com/en/articles/clash-verge-rev-cannot-select-profile-socket-error/">socket permission fix</a></td></tr>
+<tr><td><code>program not found</code> / repeated &quot;Install Service&quot;</td><td>Clash Verge Rev</td><td>Service install</td><td><a href="https://jiedianshouce.com/en/articles/clash-verge-rev-service-install-failed/">service install cases</a></td></tr>
+<tr><td><code>service and cores</code> not satisfied</td><td>Clash Verge Rev</td><td>Runtime mode</td><td><a href="https://jiedianshouce.com/en/articles/clash-verge-rev-service-install-failed/">four install cases</a></td></tr>
+<tr><td><code>IPC timeout on first core start</code></td><td>Clash Verge Rev</td><td>Core IPC handshake</td><td><a href="https://jiedianshouce.com/en/articles/clash-verge-rev-service-core-ipc-timeout-retry/">IPC retry order</a></td></tr>
+<tr><td><code>System proxy on, no internet</code></td><td>Clash Verge Rev</td><td>Traffic takeover</td><td><a href="https://jiedianshouce.com/en/articles/clash-verge-rev-system-proxy-no-internet/">four checks</a></td></tr>
+<tr><td><code>TUN on, no internet</code></td><td>Clash Verge Rev</td><td>TUN / routing</td><td><a href="https://jiedianshouce.com/en/articles/clash-verge-rev-tun-not-working/">five layers</a></td></tr>
+<tr><td><code>failed to open geosite.dat</code></td><td>v2rayN</td><td>Rule file load</td><td><a href="https://jiedianshouce.com/en/articles/v2rayn-geosite-dat-missing/">rule file paths</a></td></tr>
+<tr><td><code>ArgumentOutOfRange_Count</code></td><td>v2rayN</td><td>Subscription parse</td><td><a href="https://jiedianshouce.com/en/articles/clash-v2rayn-subscription-import/">import order</a></td></tr>
+<tr><td><code>Failed to import subscription content</code></td><td>v2rayN</td><td>Import / gzip</td><td><a href="https://jiedianshouce.com/en/articles/clash-v2rayn-subscription-import/">format mismatch</a></td></tr>
+<tr><td><code>运行Core失败</code> / <code>bind: address already in use</code></td><td>v2rayN</td><td>Core start</td><td><a href="https://jiedianshouce.com/en/articles/v2rayn-failed-to-run-core/">core start failures</a></td></tr>
+<tr><td><code>allowInsecure has been removed</code></td><td>v2rayNG</td><td>TLS config migration</td><td><a href="https://jiedianshouce.com/en/articles/v2rayng-allowinsecure-removed-tls-config/">TLS migration</a></td></tr>
+<tr><td><code>unknown field &quot;tunnel-per-resolver&quot;</code></td><td>Hiddify</td><td>Config schema</td><td>&mdash;</td></tr>
+<tr><td><code>netip.ParsePrefix(&quot;/24&quot;): ParseAddr(&quot;&quot;): unable to parse IP</code></td><td>Hiddify</td><td>WARP outbound build</td><td>&mdash;</td></tr>
+<tr><td><code>exit status 127</code></td><td>Hiddify</td><td>Linux TUN helper</td><td>&mdash;</td></tr>
+<tr><td><code>HiddifyCli.exe requires elevation</code></td><td>Hiddify</td><td>Windows privilege</td><td>&mdash;</td></tr>
+<tr><td><code>auto_redirect</code> → <code>operation not supported</code></td><td>sing-box</td><td>Linux TUN / nftables</td><td>&mdash;</td></tr>
+<tr><td><code>Remote rule-set download failed</code></td><td>sing-box</td><td>Rule-set fetch</td><td>&mdash;</td></tr>
+<tr><td><code>configuration file config.yaml is empty</code></td><td>FlClash</td><td>Profile switch</td><td>&mdash;</td></tr>
 </table>
 <h2>What each stage means</h2>
 <table>
 <tr><th>Stage</th><th>What it rules out</th></tr>
-<tr><td>DNS rewrite</td><td>Not the subscription, not the node. The client failed while changing the system DNS setting.</td></tr>
-<tr><td>Profile fetch / parse</td><td>The download or the YAML/JSON parse failed. Node health is irrelevant.</td></tr>
-<tr><td>Service install</td><td>The helper service is missing or blocked. Nothing downstream can work until it is installed.</td></tr>
-<tr><td>Core IPC handshake</td><td>The GUI started but the core did not report ready. Usually a leftover process or a locked port.</td></tr>
-<tr><td>Traffic takeover</td><td>System proxy or TUN is not actually capturing traffic. Compare with the client fully off.</td></tr>
-<tr><td>Rule file load</td><td>A data file is missing or from a mismatched version.</td></tr>
-<tr><td>Subscription parse</td><td>The payload is not in the format the client expects — often base64 when YAML was assumed.</td></tr>
-<tr><td>Core start</td><td>The core binary failed or its listen port is taken.</td></tr>
-<tr><td>Config schema</td><td>The config contains a field this version rejects — check the version before editing values.</td></tr>
-<tr><td>TUN helper / privilege</td><td>The OS refused the privileged operation. Not a config problem.</td></tr>
+<tr><td>DNS rewrite</td><td>Not the subscription, not the node. The client failed while changing the system DNS setting.</td><td>&mdash;</td></tr>
+<tr><td>Profile fetch / parse</td><td>The download or the YAML/JSON parse failed. Node health is irrelevant.</td><td>&mdash;</td></tr>
+<tr><td>Service install</td><td>The helper service is missing or blocked. Nothing downstream can work until it is installed.</td><td>&mdash;</td></tr>
+<tr><td>Core IPC handshake</td><td>The GUI started but the core did not report ready. Usually a leftover process or a locked port.</td><td>&mdash;</td></tr>
+<tr><td>Traffic takeover</td><td>System proxy or TUN is not actually capturing traffic. Compare with the client fully off.</td><td>&mdash;</td></tr>
+<tr><td>Rule file load</td><td>A data file is missing or from a mismatched version.</td><td>&mdash;</td></tr>
+<tr><td>Subscription parse</td><td>The payload is not in the format the client expects — often base64 when YAML was assumed.</td><td>&mdash;</td></tr>
+<tr><td>Core start</td><td>The core binary failed or its listen port is taken.</td><td>&mdash;</td></tr>
+<tr><td>Config schema</td><td>The config contains a field this version rejects — check the version before editing values.</td><td>&mdash;</td></tr>
+<tr><td>TUN helper / privilege</td><td>The OS refused the privileged operation. Not a config problem.</td><td>&mdash;</td></tr>
 </table>
 <p class="note">Full walkthroughs with commands, screenshots and stated evidence boundaries:
 <a href="https://jiedianshouce.com">jiedianshouce.com</a>. Each entry there says whether the fix was verified in-house
